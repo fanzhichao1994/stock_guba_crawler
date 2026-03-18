@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>东方财富股吧发帖统计</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 800px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+
+        .search-form {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+        }
+
+        .stock-input {
+            flex: 1;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .stock-input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .search-btn {
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .search-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .search-btn:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .result-section {
+            display: none;
+        }
+
+        .result-section.show {
+            display: block;
+        }
+
+        .summary-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.2s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card-label {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .card-value {
+            color: #333;
+            font-size: 32px;
+            font-weight: bold;
+        }
+
+        .daily-stats {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+        }
+
+        .daily-stats h3 {
+            color: #333;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-date {
+            color: #666;
+        }
+
+        .stat-count {
+            color: #667eea;
+            font-weight: bold;
+        }
+
+        .error-message {
+            background: #fee;
+            color: #c33;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            display: none;
+        }
+
+        .loading.show {
+            display: block;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 20px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .crawl-time {
+            text-align: center;
+            color: #999;
+            font-size: 12px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 东方财富股吧发帖统计</h1>
+        
+        <div class="search-form">
+            <input 
+                type="text" 
+                class="stock-input" 
+                id="stockCode" 
+                placeholder="请输入股票代码（6 位数字）"
+                maxlength="6"
+            >
+            <button class="search-btn" id="searchBtn">查询</button>
+        </div>
+
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>正在爬取数据，请稍候...</p>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div>
+
+        <div class="result-section" id="resultSection">
+            <div class="summary-cards">
+                <div class="card">
+                    <div class="card-label">股票代码</div>
+                    <div class="card-value" id="stockCodeValue"></div>
+                </div>
+                <div class="card">
+                    <div class="card-label">最近一周发帖数</div>
+                    <div class="card-value" id="postsInWeek"></div>
+                </div>
+                <div class="card">
+                    <div class="card-label">总发帖数</div>
+                    <div class="card-value" id="totalPosts"></div>
+                </div>
+            </div>
+
+            <div class="daily-stats" id="dailyStatsSection">
+                <h3>📅 每日发帖统计</h3>
+                <div id="dailyStatsList"></div>
+            </div>
+
+            <div class="crawl-time" id="crawlTime"></div>
+        </div>
+    </div>
+
+    <script>
+        const stockInput = document.getElementById('stockCode');
+        const searchBtn = document.getElementById('searchBtn');
+        const loading = document.getElementById('loading');
+        const resultSection = document.getElementById('resultSection');
+        const errorMessage = document.getElementById('errorMessage');
+
+        stockInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                searchStock();
+            }
+        });
+
+        searchBtn.addEventListener('click', searchStock);
+
+        async function searchStock() {
+            const stockCode = stockInput.value.trim();
+            
+            if (!stockCode) {
+                showError('请输入股票代码');
+                return;
+            }
+
+            if (!/^\d{6}$/.test(stockCode)) {
+                showError('股票代码格式不正确，请输入 6 位数字');
+                return;
+            }
+
+            hideError();
+            showLoading();
+            hideResult();
+
+            try {
+                const response = await fetch('/api/query', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ stock_code: stockCode })
+                });
+
+                const result = await response.json();
+
+                hideLoading();
+
+                if (result.success) {
+                    displayResult(result.data);
+                } else {
+                    showError(result.message || '查询失败');
+                }
+            } catch (error) {
+                hideLoading();
+                showError('网络错误，请稍后重试');
+                console.error('Error:', error);
+            }
+        }
+
+        function showLoading() {
+            loading.classList.add('show');
+            searchBtn.disabled = true;
+        }
+
+        function hideLoading() {
+            loading.classList.remove('show');
+            searchBtn.disabled = false;
+        }
+
+        function showError(message) {
+            errorMessage.textContent = message;
+            errorMessage.classList.add('show');
+        }
+
+        function hideError() {
+            errorMessage.classList.remove('show');
+        }
+
+        function hideResult() {
+            resultSection.classList.remove('show');
+        }
+
+        function displayResult(data) {
+            document.getElementById('stockCodeValue').textContent = data.stock_code;
+            document.getElementById('postsInWeek').textContent = data.posts_in_week;
+            document.getElementById('totalPosts').textContent = data.total_posts;
+
+            const dailyStatsList = document.getElementById('dailyStatsList');
+            if (data.daily_stats && Object.keys(data.daily_stats).length > 0) {
+                const sortedDates = Object.keys(data.daily_stats).sort().reverse();
+                dailyStatsList.innerHTML = sortedDates.map(date => `
+                    <div class="stat-item">
+                        <span class="stat-date">${date}</span>
+                        <span class="stat-count">${data.daily_stats[date]} 帖</span>
+                    </div>
+                `).join('');
+                document.getElementById('dailyStatsSection').style.display = 'block';
+            } else {
+                document.getElementById('dailyStatsSection').style.display = 'none';
+            }
+
+            document.getElementById('crawlTime').textContent = `数据抓取时间：${data.crawl_time}`;
+            resultSection.classList.add('show');
+        }
+    </script>
+</body>
+</html>

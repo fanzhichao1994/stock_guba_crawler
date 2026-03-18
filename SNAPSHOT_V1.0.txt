@@ -1,0 +1,115 @@
+# V1.0 稳定版本 - 项目文件清单
+
+## 核心文件（必须保留）
+
+### 主要代码文件
+- ✅ `crawler.py` - 爬虫核心逻辑（V1.0 版本）
+- ✅ `app.py` - Flask 后端 API
+- ✅ `templates/index.html` - 前端页面
+
+### 配置文件
+- ✅ `requirements.txt` - Python 依赖包
+
+### 文档文件
+- ✅ `README.md` - 项目说明
+- ✅ `VERSION_V1.0.md` - V1.0 版本详细说明
+- ✅ `TECHNICAL_DOCS.md` - 技术文档
+- ✅ `RELEASES.md` - 发布日志
+- ✅ `SNAPSHOT_V1.0.txt` - 本文件（版本快照清单）
+
+## 测试文件（可选清理）
+
+以下文件是开发过程中的测试文件，可以删除：
+- `debug_posts.py` - 帖子数据调试脚本
+- `test_pagination.py` - 翻页测试脚本
+- `check_pages.py` - 页面检查脚本
+- `check_urls.py` - URL 检查脚本
+- `check_api.py` - API 检查脚本
+- `test_json.py` - JSON 解析测试
+- `test_selector.py` - 选择器测试
+- `simple_test.py` - 简单测试
+- `quick_test.py` - 快速测试
+
+## 临时文件（可清理）
+
+- `test_page.html` - 测试网页快照
+- `__pycache__/` - Python 缓存目录
+- `venv/` - Python 虚拟环境（如不需要可删除）
+
+## V1.0 版本特征
+
+### 版本号标识
+- 版本：V1.0
+- 发布日期：2026-03-14
+- 状态：稳定版本
+
+### 核心功能
+1. 智能爬取东方财富股吧发帖数据
+2. 统计最近一周发帖数量
+3. 按日期分组展示
+4. 智能翻页（排除置顶帖影响）
+5. 帖子去重（基于 post_id）
+6. 模拟人工行为避免被检测
+
+### 技术特点
+- 使用 requests 库进行 HTTP 请求
+- 正则表达式提取 JSON 数据
+- 基于 hash 的数据重复检测
+- 智能停止条件判断
+- 完善的错误处理和日志记录
+
+### 测试结果
+- 爬取页数：3 页（示例）
+- 总帖子数：240 条（3 页）
+- 一周内帖子：240 条（100%）
+- 爬取速度：<1 秒/页（不含延迟）
+- 总耗时：约 15-20 秒（含人工延迟）
+
+## 备份建议
+
+### 最小化备份
+保留以下文件即可运行：
+```
+stock_guba_crawler/
+├── crawler.py
+├── app.py
+├── requirements.txt
+└── templates/
+    └── index.html
+```
+
+### 完整备份
+保留所有核心文件和文档：
+```
+stock_guba_crawler/
+├── crawler.py
+├── app.py
+├── requirements.txt
+├── README.md
+├── VERSION_V1.0.md
+├── TECHNICAL_DOCS.md
+├── RELEASES.md
+└── templates/
+    └── index.html
+```
+
+## 版本升级准备
+
+在开始 V2.0 开发前，建议：
+1. ✅ 确认 V1.0 所有功能正常运行
+2. ✅ 保存当前代码快照（已完成）
+3. ✅ 记录 V1.0 的测试结果
+4. ✅ 规划 V2.0 的功能需求
+
+## 恢复方法
+
+如需恢复到 V1.0 版本：
+1. 保留核心文件列表中的所有文件
+2. 删除所有测试文件
+3. 重新安装依赖：`pip install -r requirements.txt`
+4. 运行测试：`python crawler.py`
+
+---
+
+**快照创建时间**: 2026-03-14
+**创建目的**: 保存 V1.0 稳定版本，为 V2.0 开发做准备

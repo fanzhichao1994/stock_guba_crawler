@@ -1,0 +1,71 @@
+#:kivy 2.2.0
+
+<QueryScreen>:
+    canvas.before:
+        Color:
+            rgba: 0.95, 0.95, 0.95, 1  # 浅灰色背景
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    # 标题样式
+    title_label:
+        canvas.before:
+            Color:
+                rgba: 0.2, 0.4, 0.8, 1  # 蓝色标题
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        color: 1, 1, 1, 1
+        font_size: dp(28)
+        bold: True
+
+    # 输入框样式
+    stock_input:
+        background_color: 1, 1, 1, 1
+        foreground_color: 0, 0, 0, 1
+        cursor_color: 0.2, 0.4, 0.8, 1
+        background_normal: ''
+        background_active: ''
+        background_color: 1, 1, 1, 1
+        padding: dp(15), dp(10)
+        multiline: False
+        font_size: dp(20)
+        input_filter: 'int'
+        max_length: 6
+        hint_text_color: 0.7, 0.7, 0.7, 1
+
+    # 按钮样式
+    query_btn:
+        background_normal: ''
+        background_color: 0.2, 0.6, 0.9, 1  # 蓝色按钮
+        color: 1, 1, 1, 1
+        font_size: dp(22)
+        bold: True
+        disabled_color: 0.5, 0.5, 0.5, 1
+
+    # 状态标签样式
+    status_label:
+        font_size: dp(16)
+        bold: True
+        padding: dp(10), dp(5)
+
+    # 结果布局样式
+    result_layout:
+        padding: dp(15)
+        spacing: dp(8)
+
+# 结果标签样式
+<Label>:
+    canvas.before:
+        Color:
+            rgba: 1, 1, 1, 0.5
+        Rectangle:
+            pos: self.pos
+            size: self.size
+    color: 0.2, 0.2, 0.2, 1
+    font_size: dp(16)
+    halign: 'left'
+    valign: 'middle'
+    text_size: self.size
+    padding: dp(10), dp(5)

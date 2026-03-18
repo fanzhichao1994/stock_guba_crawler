@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>东方财富股吧爬虫 V2.0 - 历史查询版</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .version-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            margin-left: 10px;
+        }
+
+        .header-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .btn-icon {
+            padding: 8px 15px;
+            border: none;
+            border-radius: 8px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+            transition: transform 0.2s;
+        }
+
+        .btn-icon:hover {
+            transform: translateY(-2px);
+        }
+
+        .search-form {
+            margin: 30px 0;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 5px;
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .form-control {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 15px;
+            transition: border-color 0.3s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .btn-primary:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .status-box {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 8px;
+            display: none;
+        }
+
+        .status-box.info {
+            background: #e3f2fd;
+            color: #1976d2;
+            border-left: 4px solid #1976d2;
+        }
+
+        .status-box.success {
+            background: #e8f5e9;
+            color: #388e3c;
+            border-left: 4px solid #388e3c;
+        }
+
+        .status-box.error {
+            background: #ffebee;
+            color: #d32f2f;
+            border-left: 4px solid #d32f2f;
+        }
+
+        .result-section {
+            margin-top: 30px;
+            display: none;
+        }
+
+        .info-box {
+            background: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+        }
+
+        .info-box h4 {
+            color: #1976D2;
+            margin-bottom: 10px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            color: #555;
+        }
+
+        .info-box li {
+            margin: 5px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-card h3 {
+            font-size: 32px;
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        .detail-section {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+        }
+
+        .detail-section h3 {
+            color: #333;
+            margin-bottom: 15px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .stat-item:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            color: #666;
+        }
+
+        .stat-value {
+            color: #333;
+            font-weight: 600;
+        }
+
+        .chart-container {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            margin-bottom: 20px;
+        }
+
+        .chart-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        /* 侧边栏样式 */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 450px;
+            height: 100vh;
+            background: white;
+            box-shadow: -5px 0 15px rgba(0, 0, 0, 0.2);
+            transition: right 0.3s ease;
+            z-index: 1000;
+            overflow-y: auto;
+        }
+
+        .sidebar.open {
+            right: 0;
+        }
+
+        .sidebar-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .sidebar-close {
+            background: none;
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .sidebar-content {
+            padding: 20px;
+        }
+
+        .history-item {
+            background: #f5f5f5;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .history-item:hover {
+            background: #e3f2fd;
+            transform: translateX(-5px);
+        }
+
+        .history-stock-code {
+            font-size: 18px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .history-stock-name {
+            font-size: 14px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .history-time {
+            font-size: 12px;
+            color: #999;
+            margin-top: 8px;
+        }
+
+        .history-stats {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        .history-stat {
+            background: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+        }
+
+        .history-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-small {
+            padding: 5px 10px;
+            font-size: 12px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .btn-delete {
+            background: #f44336;
+            color: white;
+        }
+
+        .btn-view {
+            background: #2196f3;
+            color: white;
+        }
+
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            display: none;
+            z-index: 999;
+        }
+
+        .overlay.show {
+            display: block;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px;
+            color: #999;
+        }
+
+        .chart-tooltip {
+            background: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 10px;
+            border-radius: 6px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>
+            东方财富股吧爬虫
+            <span class="version-badge">V2.0</span>
+        </h1>
+        
+        <div class="header-actions">
+            <button class="btn-icon" onclick="toggleHistorySidebar()">
+                📜 历史查询
+            </button>
+        </div>
+
+        <div class="search-form">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="stockCode">股票代码</label>
+                    <input type="text" id="stockCode" class="form-control" 
+                           placeholder="请输入 6 位股票代码" maxlength="6">
+                </div>
+                <div class="form-group">
+                    <label for="maxPages">最大页数</label>
+                    <input type="number" id="maxPages" class="form-control" 
+                           value="10" min="1" max="50">
+                </div>
+            </div>
+
+            <div class="button-group">
+                <button id="queryBtn" class="btn btn-primary" onclick="queryStock()">
+                    🔍 立即查询
+                </button>
+            </div>
+
+            <div id="statusBox" class="status-box"></div>
+        </div>
+
+        <div id="resultSection" class="result-section">
+            <div class="info-box">
+                <h4>✨ 增强版特性</h4>
+                <ul>
+                    <li>✅ 每次查询自动更换 IP（避免封禁）</li>
+                    <li>✅ 完全重置 Session 和 Cookie</li>
+                    <li>✅ 强制查询间隔（120 秒）</li>
+                    <li>✅ 更激进的反反爬策略</li>
+                </ul>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3 id="totalPosts">0</h3>
+                    <p>总帖子数</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="postsInWeek">0</h3>
+                    <p>一周内发帖</p>
+                </div>
+                <div class="stat-card">
+                    <h3 id="pagesCrawled">0</h3>
+                    <p>爬取页数</p>
+                </div>
+            </div>
+
+            <div class="detail-section">
+                <h3>📋 详细统计</h3>
+                <div id="detailStats">
+                    <!-- 动态生成 -->
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <div class="chart-title">📊 每日发帖统计（条形图）</div>
+                <canvas id="dailyChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- 侧边栏 -->
+    <div id="overlay" class="overlay" onclick="toggleHistorySidebar()"></div>
+    <div id="historySidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>📜 查询历史</h2>
+            <button class="sidebar-close" onclick="toggleHistorySidebar()">×</button>
+        </div>
+        <div class="sidebar-content">
+            <div id="historyList">
+                <div class="loading">
+                    <div class="spinner"></div>
+                    <div>加载中...</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let dailyChartInstance = null;
+        let historyChartInstance = null;
+        let currentHistoryId = null;
+
+        // 切换侧边栏
+        function toggleHistorySidebar() {
+            const sidebar = document.getElementById('historySidebar');
+            const overlay = document.getElementById('overlay');
+            sidebar.classList.toggle('open');
+            overlay.classList.toggle('show');
+            
+            if (sidebar.classList.contains('open')) {
+                loadHistory();
+            }
+        }
+
+        // 加载历史记录
+        async function loadHistory() {
+            const historyList = document.getElementById('historyList');
+            historyList.innerHTML = '<div class="loading"><div class="spinner"></div><div>加载中...</div></div>';
+            
+            try {
+                const response = await fetch('/api/history?limit=20');
+                const data = await response.json();
+                
+                if (data.success && data.data.length > 0) {
+                    historyList.innerHTML = data.data.map(item => `
+                        <div class="history-item" onclick="viewHistoryDetail(${item.id})">
+                            <div class="history-stock-code">${item.stock_code}</div>
+                            <div class="history-stock-name">${item.stock_name || '未知'}</div>
+                            <div class="history-stats">
+                                <span class="history-stat">总帖：${item.total_posts}</span>
+                                <span class="history-stat">一周：${item.posts_in_week}</span>
+                            </div>
+                            <div class="history-time">🕐 ${formatTime(item.query_time)}</div>
+                            <div class="history-actions">
+                                <button class="btn-small btn-view" onclick="event.stopPropagation(); viewHistoryDetail(${item.id})">
+                                    查看详情
+                                </button>
+                                <button class="btn-small btn-delete" onclick="event.stopPropagation(); deleteHistory(${item.id})">
+                                    删除
+                                </button>
+                            </div>
+                        </div>
+                    `).join('');
+                } else {
+                    historyList.innerHTML = '<div class="empty-state">暂无历史记录</div>';
+                }
+            } catch (error) {
+                historyList.innerHTML = `<div class="empty-state">加载失败：${error.message}</div>`;
+            }
+        }
+
+        // 查看历史详情
+        async function viewHistoryDetail(historyId) {
+            try {
+                const response = await fetch(`/api/history/${historyId}`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    showHistoryResult(data.data);
+                    toggleHistorySidebar();
+                }
+            } catch (error) {
+                showStatus('加载详情失败：' + error.message, 'error');
+            }
+        }
+
+        // 删除历史记录
+        async function deleteHistory(historyId) {
+            if (!confirm('确定要删除这条记录吗？')) return;
+            
+            try {
+                const response = await fetch(`/api/history/${historyId}`, {
+                    method: 'DELETE'
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    loadHistory(); // 重新加载列表
+                } else {
+                    alert('删除失败：' + data.message);
+                }
+            } catch (error) {
+                alert('删除失败：' + error.message);
+            }
+        }
+
+        // 查询股票
+        async function queryStock() {
+            const stockCode = document.getElementById('stockCode').value.trim();
+            const maxPages = document.getElementById('maxPages').value;
+            
+            if (!stockCode || !/^\d{6}$/.test(stockCode)) {
+                showStatus('请输入正确的 6 位股票代码', 'error');
+                return;
+            }
+            
+            const queryBtn = document.getElementById('queryBtn');
+            queryBtn.disabled = true;
+            queryBtn.innerHTML = '⏳ 查询中...';
+            
+            showStatus('正在查询，请稍候...', 'info');
+            
+            try {
+                const response = await fetch('/api/query', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ stock_code: stockCode, max_pages: parseInt(maxPages) })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    showResult(data.data);
+                    showStatus('查询成功！', 'success');
+                    loadHistory(); // 更新历史记录
+                } else {
+                    showStatus('查询失败：' + data.message, 'error');
+                }
+            } catch (error) {
+                showStatus('请求失败：' + error.message, 'error');
+            } finally {
+                queryBtn.disabled = false;
+                queryBtn.innerHTML = '🔍 立即查询';
+            }
+        }
+
+        // 显示结果（立即查询 - 详细版）
+        function showResult(result) {
+            document.getElementById('resultSection').style.display = 'block';
+            document.getElementById('totalPosts').textContent = result.total_posts || 0;
+            document.getElementById('postsInWeek').textContent = result.posts_in_week || 0;
+            document.getElementById('pagesCrawled').textContent = result.pages_crawled || 0;
+            
+            // 显示详细统计
+            showDetailStats(result);
+            
+            // 绘制条形图
+            renderDailyBarChart(result.daily_stats || {});
+            
+            // 滚动到结果区域
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 显示历史结果（历史查询 - 折线图）
+        function showHistoryResult(result) {
+            document.getElementById('resultSection').style.display = 'block';
+            document.getElementById('totalPosts').textContent = result.total_posts || 0;
+            document.getElementById('postsInWeek').textContent = result.posts_in_week || 0;
+            document.getElementById('pagesCrawled').textContent = result.pages_crawled || 0;
+            
+            // 显示详细统计
+            showDetailStats(result);
+            
+            // 绘制折线图
+            renderHistoryLineChart(result.daily_stats || {});
+            
+            // 滚动到结果区域
+            document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // 显示详细统计
+        function showDetailStats(result) {
+            const detailStats = document.getElementById('detailStats');
+            const dailyStats = result.daily_stats || {};
+            const sortedDates = Object.keys(dailyStats).sort().reverse();
+            
+            if (sortedDates.length === 0) {
+                detailStats.innerHTML = '<div class="stat-item"><span class="stat-label">暂无详细数据</span></div>';
+                return;
+            }
+            
+            detailStats.innerHTML = sortedDates.map(date => {
+                const count = dailyStats[date];
+                const dateObj = new Date(date + 'T00:00:00');
+                const weekDay = dateObj.toLocaleDateString('zh-CN', { weekday: 'long' });
+                const isWeekend = dateObj.getDay() === 0 || dateObj.getDay() === 6;
+                const dayType = isWeekend ? '（周末）' : '';
+                
+                return `
+                    <div class="stat-item">
+                        <span class="stat-label">${date} ${weekDay}${dayType}</span>
+                        <span class="stat-value">${count} 帖</span>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        // 绘制每日发帖条形图（立即查询）
+        function renderDailyBarChart(dailyStats) {
+            const ctx = document.getElementById('dailyChart').getContext('2d');
+            
+            if (dailyChartInstance) {
+                dailyChartInstance.destroy();
+            }
+            
+            const dates = Object.keys(dailyStats).sort().reverse();
+            const counts = dates.map(date => dailyStats[date]);
+            
+            dailyChartInstance = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: dates.map(date => date.substring(5)), // 只显示 MM-DD
+                    datasets: [{
+                        label: '发帖数',
+                        data: counts,
+                        backgroundColor: 'rgba(102, 126, 234, 0.7)',
+                        borderColor: 'rgba(102, 126, 234, 1)',
+                        borderWidth: 1,
+                        borderRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 2,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            padding: 12,
+                            titleFont: { size: 14 },
+                            bodyFont: { size: 13 },
+                            cornerRadius: 6,
+                            callbacks: {
+                                title: function(context) {
+                                    return dates[context[0].dataIndex];
+                                },
+                                label: function(context) {
+                                    return `发帖数：${context.raw}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                precision: 0
+                            }
+                        }
+                    },
+                    onClick: (e, elements) => {
+                        if (elements.length > 0) {
+                            const index = elements[0].index;
+                            const date = dates[index];
+                            const count = counts[index];
+                            alert(`日期：${date}\n发帖数：${count}`);
+                        }
+                    }
+                }
+            });
+        }
+
+        // 绘制历史趋势折线图（历史查询）
+        function renderHistoryLineChart(dailyStats) {
+            const ctx = document.getElementById('dailyChart').getContext('2d');
+            
+            if (historyChartInstance) {
+                historyChartInstance.destroy();
+            }
+            
+            const dates = Object.keys(dailyStats).sort();
+            const counts = dates.map(date => dailyStats[date]);
+            
+            historyChartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dates.map(date => date.substring(5)), // 只显示 MM-DD
+                    datasets: [{
+                        label: '发帖趋势',
+                        data: counts,
+                        backgroundColor: 'rgba(240, 147, 251, 0.2)',
+                        borderColor: 'rgba(240, 147, 251, 1)',
+                        borderWidth: 3,
+                        pointBackgroundColor: 'rgba(240, 147, 251, 1)',
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                        fill: true,
+                        tension: 0.4 // 曲线平滑度
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 2,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            backgroundColor: 'rgba(0, 0, 0, 0.8)',
+                            padding: 12,
+                            titleFont: { size: 14 },
+                            bodyFont: { size: 13 },
+                            cornerRadius: 6,
+                            callbacks: {
+                                title: function(context) {
+                                    return dates[context[0].dataIndex];
+                                },
+                                label: function(context) {
+                                    return `发帖数：${context.raw}`;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                precision: 0
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        // 显示状态消息
+        function showStatus(message, type) {
+            const statusBox = document.getElementById('statusBox');
+            statusBox.textContent = message;
+            statusBox.className = `status-box ${type}`;
+            statusBox.style.display = 'block';
+        }
+
+        // 格式化时间
+        function formatTime(timeStr) {
+            if (!timeStr) return '';
+            const date = new Date(timeStr);
+            return date.toLocaleString('zh-CN', {
+                year: 'numeric',
+                month: '2-digit',
+                day: '2-digit',
+                hour: '2-digit',
+                minute: '2-digit'
+            });
+        }
+
+        // 页面加载完成后自动加载历史记录
+        document.addEventListener('DOMContentLoaded', function() {
+            // 可以在这里添加初始化逻辑
+        });
+    </script>
+</body>
+</html>

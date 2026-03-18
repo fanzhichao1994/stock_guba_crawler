@@ -1,0 +1,829 @@
+[app]
+
+# (str) Title of your application
+title = 东方财富股吧爬虫
+
+# (str) Package name
+package.name = stockguba
+
+# (str) Package domain (useful for Android)
+package.domain = org.example
+
+# (str) Source code directory
+source.dir = .
+
+# (str) Source files to include
+source.include_exts = py,png,jpg,kv,atlas,txt,md
+
+# (str) Presplash of the application
+presplash.filename = %(source.dir)s/data/presplash.png
+
+# (str) Icon of the application
+icon.filename = %(source.dir)s/data/icon.png
+
+# (list) Supported orientations
+orientation = portrait
+
+# (bool) Indicate if the application should be fullscreen or not
+fullscreen = 0
+
+# (list) Permissions
+android.permissions = INTERNET,ACCESS_NETWORK_STATE,ACCESS_WIFI_STATE
+
+# (int) Target Android API
+android.api = 31
+
+# (int) Minimum API your APK will support
+android.minapi = 21
+
+# (str) Android NDK version to use
+android.ndk = 23b
+
+# (int) Android NDK API to use
+android.ndk_api = 21
+
+# (str) Android arch to build for
+android.arch = arm64-v8a
+
+# (list) Python for android modules to include
+python.add_src = 
+
+# (list) Extra Android libraries
+android.add_aars = 
+
+# (list) Extra Android jars
+android.add_jars = 
+
+# (str) The Android app version
+version = 1.0.0
+
+# (list) Application requirements
+requirements = python3,kivy==2.2.0,requests,urllib3,chardet,idna,certifi
+
+# (str) Custom source folders for requirements
+#requirements.source.kivy = ../../kivy
+
+# (str) Presplash background color
+presplash_color = #FFFFFF
+
+# (list) Patterns to include in the APK
+android.include_source = 
+
+# (bool) If True, the app will be signed in debug mode
+android.debuggable = False
+
+# (bool) If True, the app will be built in release mode
+android.release_artifact = apk
+
+# (list) Gradle repositories to include
+android.gradle_repositories = 
+
+# (list) Gradle dependencies to include
+android.gradle_dependencies = 
+
+# (bool) Enable AndroidX support
+android.enable_androidx = True
+
+# (str) Android manifest placeholders
+android.manifest.placeholders = 
+
+# (list) Activities to launch
+android.activity_launch_mode = standard
+
+# (str) OUYA category (GAME or APP)
+ouya.category = APP
+
+# (list) OUYA controllers
+ouya.controllers = 
+
+# (str) OUYA icon
+ouya.icon.filename = %(source.dir)s/data/ouya_icon.png
+
+# (list) iOS frameworks to include
+ios.frameworks = 
+
+# (list) iOS static libraries to include
+ios.staticlibs = 
+
+# (list) iOS extra XCFrameworks to include
+ios.xcframeworks = 
+
+# (str) iOS deployment target
+ios.deployment_target = 12.0
+
+# (bool) Whether to use Python 3
+p3.source_url = 
+
+# (str) Python for iOS version
+p3.python_version = 3.8.10
+
+# (str) Project name
+project.name = 东方财富股吧爬虫
+
+# (str) Project directory
+project.dir = %(source.dir)s
+
+# (bool) Whether to skip Gradle download
+android.skip_gradle_download = False
+
+# (bool) Whether to skip NDK download
+android.skip_ndk_download = False
+
+# (str) Path to Java JDK
+android.java_cmd = 
+
+# (bool) Whether to accept Android SDK license
+android.accept_sdk_license = True
+
+# (str) Path to Android SDK
+android.sdk_path = 
+
+# (str) Path to Android NDK
+android.ndk_path = 
+
+# (str) Path to Ant
+android.ant_path = 
+
+# (str) Path to Maven
+android.maven_path = 
+
+# (str) Path to Gradle
+android.gradle_path = 
+
+# (str) Path to Buildozer
+buildozer.path = 
+
+# (list) Buildozer commands to run before build
+buildozer.prebuild_commands = 
+
+# (list) Buildozer commands to run after build
+buildozer.postbuild_commands = 
+
+# (bool) Whether to use virtual environment
+venv.use = False
+
+# (str) Virtual environment path
+venv.path = 
+
+# (list) Requirements to install in virtual environment
+venv.requirements = 
+
+# (bool) Whether to clean build directory before build
+build.clean = False
+
+# (bool) Whether to show build logs
+build.show_logs = True
+
+# (str) Log level (DEBUG, INFO, WARNING, ERROR)
+log.level = INFO
+
+# (bool) Whether to enable cache
+cache.use = True
+
+# (str) Cache directory
+cache.path = 
+
+# (list) Files to exclude from the APK
+exclude = 
+
+# (list) Patterns to exclude from the APK
+exclude.patterns = *.pyc,*.pyo,__pycache__,*.git*,*.svn*,*.hg*
+
+# (list) Patterns to include in the APK
+include.patterns = 
+
+# (bool) Whether to blacklist system site-packages
+system_site_packages = False
+
+# (list) Extra pip packages to install
+pip_packages = requests,urllib3,chardet,idna,certifi
+
+# (bool) Whether to install dependencies from requirements.txt
+install_requirements = True
+
+# (str) Path to requirements.txt
+requirements_file = requirements.txt
+
+# (list) Patches to apply
+patches = 
+
+# (str) App directory name
+app_dirname = %(app.title)s
+
+# (bool) Whether to wait for debugger
+android.wait_for_debugger = False
+
+# (str) Android service entry point
+android.service_class_name = 
+
+# (bool) Whether to add private storage permission
+android.add_private_storage_permission = True
+
+# (list) Activities to add to the manifest
+android.add_activities = 
+
+# (list) Services to add to the manifest
+android.add_services = 
+
+# (list) Receivers to add to the manifest
+android.add_receivers = 
+
+# (list) Providers to add to the manifest
+android.add_providers = 
+
+# (list) Features to add to the manifest
+android.add_features = 
+
+# (list) Uses-library to add to the manifest
+android.add_uses_library = 
+
+# (str) Android manifest template
+android.manifest_template = 
+
+# (str) Android build.gradle template
+android.build_gradle_template = 
+
+# (str) Android settings.gradle template
+android.settings_gradle_template = 
+
+# (str) Android proguard-rules.pro template
+android.proguard_rules_template = 
+
+# (bool) Whether to enable ProGuard
+android.enable_proguard = False
+
+# (str) Path to ProGuard rules file
+android.proguard_rules_file = 
+
+# (bool) Whether to enable multidex
+android.enable_multidex = False
+
+# (str) Application theme
+android.theme = 
+
+# (str) Application launcher icon
+android.icon = %(source.dir)s/data/icon.png
+
+# (str) Application launcher icon round
+android.icon_round = 
+
+# (str) Application launcher icon adaptive foreground
+android.icon_adaptive_foreground = 
+
+# (str) Application launcher icon adaptive background
+android.icon_adaptive_background = 
+
+# (str) Application notification icon
+android.notification_icon = 
+
+# (list) Meta-data to add to the manifest
+android.add_meta_data = 
+
+# (list) Intent filters to add to the main activity
+android.add_intent_filters = 
+
+# (str) Android backup scheme
+android.backup_scheme = 
+
+# (bool) Whether to allow backup
+android.allow_backup = True
+
+# (str) Android full backup rules
+android.full_backup_rules = 
+
+# (str) Android data extraction rules
+android.data_extraction_rules = 
+
+# (bool) Whether to enable network security config
+android.enable_network_security_config = True
+
+# (str) Network security config file
+android.network_security_config = 
+
+# (bool) Whether to use legacy storage
+android.use_legacy_storage = False
+
+# (bool) Whether to request external storage
+android.request_external_storage = False
+
+# (bool) Whether to request legacy storage
+android.request_legacy_storage = False
+
+# (str) Android splash screen image
+android.splash_screen = 
+
+# (str) Android splash screen background color
+android.splash_screen_bgcolor = #FFFFFF
+
+# (list) Android splash screens for different densities
+android.splash_images = 
+
+# (str) Android window layout
+android.window_layout = 
+
+# (bool) Whether to show status bar
+android.show_status_bar = True
+
+# (bool) Whether to show navigation bar
+android.show_navigation_bar = True
+
+# (str) Android status bar color
+android.status_bar_color = 
+
+# (str) Android navigation bar color
+android.navigation_bar_color = 
+
+# (bool) Whether to use immersive mode
+android.immersive_mode = False
+
+# (bool) Whether to use edge-to-edge display
+android.edge_to_edge = False
+
+# (str) Android cutout mode
+android.cutout_mode = 
+
+# (bool) Whether to allow screen capture
+android.allow_screen_capture = True
+
+# (bool) Whether to support RTL
+android.support_rtl = False
+
+# (str) Android app bundle ID
+android.bundle_id = 
+
+# (bool) Whether to enable app bundle
+android.enable_app_bundle = False
+
+# (str) Android signing key
+android.signing.key = 
+
+# (str) Android signing key alias
+android.signing.key_alias = 
+
+# (str) Android signing key password
+android.signing.key_password = 
+
+# (str) Android signing store password
+android.signing.store_password = 
+
+# (bool) Whether to use debug signing
+android.signing.debug = True
+
+# (str) Path to keystore file
+android.keystore_path = 
+
+# (str) Keystore alias
+android.keystore_alias = 
+
+# (str) Keystore password
+android.keystore_password = 
+
+# (str) Key password
+android.key_password = 
+
+# (str) Android version code
+android.version_code = 1
+
+# (str) Android version name
+android.version_name = %(app.version)s
+
+# (bool) Whether to overwrite existing APK
+android.overwrite_apk = True
+
+# (bool) Whether to keep Gradle project
+android.keep_gradle_project = False
+
+# (bool) Whether to generate Gradle project
+android.generate_gradle_project = False
+
+# (str) Gradle project directory
+android.gradle_project_dir = 
+
+# (bool) Whether to use system Gradle
+android.use_system_gradle = False
+
+# (bool) Whether to use system NDK
+android.use_system_ndk = False
+
+# (bool) Whether to use system SDK
+android.use_system_sdk = False
+
+# (bool) Whether to use system Java
+android.use_system_java = False
+
+# (str) Java home directory
+java.home = 
+
+# (str) Python path
+python.path = 
+
+# (str) Python home
+python.home = 
+
+# (list) Extra paths to add to PYTHONPATH
+extra_paths = 
+
+# (bool) Whether to add current directory to PYTHONPATH
+add_current_dir_to_pythonpath = True
+
+# (str) Python interpreter
+python.interpreter = python3
+
+# (bool) Whether to use Python from virtual environment
+python.use_venv = False
+
+# (str) Virtual environment interpreter
+python.venv_interpreter = 
+
+# (list) Python compile options
+python.compile_options = 
+
+# (bool) Whether to optimize Python bytecode
+python.optimize = False
+
+# (bool) Whether to remove debug symbols
+python.remove_debug = True
+
+# (bool) Whether to strip libraries
+python.strip_libs = True
+
+# (bool) Whether to use LLVM
+python.use_llvm = True
+
+# (str) Python for Android branch
+p4a.branch = master
+
+# (str) Python for Android directory
+p4a.source_dir = 
+
+# (str) Python for Android virtual environment
+p4a.venv = 
+
+# (bool) Whether to use local Python for Android
+p4a.local_recipes = 
+
+# (str) Python for Android bootstrap
+p4a.bootstrap = sdl2
+
+# (str) Python for Android dist directory
+p4a.dist_dir = 
+
+# (str) Python for Android build directory
+p4a.build_dir = 
+
+# (str) Python for Android app directory
+p4a.app_dir = 
+
+# (str) Python for Android platform directory
+p4a.platform_dir = 
+
+# (str) Python for Android recipes directory
+p4a.recipes_dir = 
+
+# (list) Python for Android recipes to use
+p4a.recipes = python3,kivy
+
+# (list) Python for Android bootstrap recipes
+p4a.bootstrap_recipes = 
+
+# (list) Python for Android system recipes
+p4a.system_recipes = 
+
+# (list) Python for Android external recipes
+p4a.external_recipes = 
+
+# (str) Python for Android recipe context
+p4a.recipe_ctx = 
+
+# (bool) Whether to use Python for Android cache
+p4a.use_cache = True
+
+# (str) Python for Android cache directory
+p4a.cache_dir = 
+
+# (bool) Whether to clean Python for Android build
+p4a.clean_build = False
+
+# (bool) Whether to ignore Python for Android setup errors
+p4a.ignore_setup_errors = False
+
+# (str) Python for Android log level
+p4a.log_level = INFO
+
+# (bool) Whether to show Python for Android logs
+p4a.show_logs = True
+
+# (str) Python for Android extra args
+p4a.extra_args = 
+
+# (list) Python for Android hooks
+p4a.hooks = 
+
+# (str) Python for Android hook directory
+p4a.hook_dir = 
+
+# (bool) Whether to enable Python for Android hooks
+p4a.enable_hooks = True
+
+# (str) Python for Android user data directory
+p4a.user_data_dir = 
+
+# (str) Python for Android project template
+p4a.project_template = 
+
+# (str) Python for Android activity class name
+p4a.activity_class_name = org.kivy.android.PythonActivity
+
+# (str) Python for Android service class name
+p4a.service_class_name = org.kivy.android.PythonService
+
+# (str) Python for Android accessibility service class name
+p4a.accessibility_service_class_name = 
+
+# (str) Python for Android fragment class name
+p4a.fragment_class_name = 
+
+# (str) Python for Android widget class name
+p4a.widget_class_name = 
+
+# (str) Python for Android application class name
+p4a.application_class_name = org.kivy.android.PythonApplication
+
+# (str) Python for Android package name
+p4a.package_name = %(package.name)s
+
+# (str) Python for Android domain
+p4a.domain = %(package.domain)s
+
+# (str) Python for Android version
+p4a.version = %(app.version)s
+
+# (str) Python for Android orientation
+p4a.orientation = %(app.orientation)s
+
+# (bool) Python for Android fullscreen
+p4a.fullscreen = %(app.fullscreen)s
+
+# (list) Python for Android permissions
+p4a.permissions = %(android.permissions)s
+
+# (int) Python for Android API
+p4a.api = %(android.api)s
+
+# (int) Python for Android min API
+p4a.minapi = %(android.minapi)s
+
+# (str) Python for Android NDK
+p4a.ndk = %(android.ndk)s
+
+# (int) Python for Android NDK API
+p4a.ndk_api = %(android.ndk_api)s
+
+# (str) Python for Android arch
+p4a.arch = %(android.arch)s
+
+# (str) Python for Android command
+p4a.command = 
+
+# (bool) Python for Android debug
+p4a.debug = %(android.debuggable)s
+
+# (bool) Python for Android release
+p4a.release = True
+
+# (str) Python for Android artifact type
+p4a.artifact_type = %(android.release_artifact)s
+
+# (str) Python for Android output directory
+p4a.output_dir = bin
+
+# (str) Python for Android build mode
+p4a.build_mode = debug
+
+# (bool) Python for Android verbose
+p4a.verbose = True
+
+# (str) Python for Android color
+p4a.color = always
+
+# (bool) Python for Android no-cache
+p4a.no_cache = False
+
+# (bool) Python for Android no-prebuild
+p4a.no_prebuild = False
+
+# (bool) Python for Android ignore-cache
+p4a.ignore_cache = False
+
+# (str) Python for Android dist name
+p4a.dist_name = %(app.package.name)s
+
+# (str) Python for Android private directory
+p4a.private = %(source.dir)s
+
+# (str) Python for Android project name
+p4a.project_name = %(project.name)s
+
+# (str) Python for Android project directory
+p4a.project_dir = %(project.dir)s
+
+# (str) Python for Android app name
+p4a.app_name = %(app.title)s
+
+# (str) Python for Android app directory
+p4a.app_dir = %(source.dir)s
+
+# (str) Python for Android icon
+p4a.icon = %(app.icon.filename)s
+
+# (str) Python for Android presplash
+p4a.presplash = %(app.presplash.filename)s
+
+# (str) Python for Android presplash color
+p4a.presplash_color = %(app.presplash_color)s
+
+# (str) Python for Android window layout
+p4a.window_layout = %(android.window_layout)s
+
+# (bool) Python for Android show status bar
+p4a.show_status_bar = %(android.show_status_bar)s
+
+# (bool) Python for Android show navigation bar
+p4a.show_navigation_bar = %(android.show_navigation_bar)s
+
+# (str) Python for Android status bar color
+p4a.status_bar_color = %(android.status_bar_color)s
+
+# (str) Python for Android navigation bar color
+p4a.navigation_bar_color = %(android.navigation_bar_color)s
+
+# (bool) Python for Android immersive mode
+p4a.immersive_mode = %(android.immersive_mode)s
+
+# (bool) Python for Android edge to edge
+p4a.edge_to_edge = %(android.edge_to_edge)s
+
+# (str) Python for Android cutout mode
+p4a.cutout_mode = %(android.cutout_mode)s
+
+# (bool) Python for Android allow screen capture
+p4a.allow_screen_capture = %(android.allow_screen_capture)s
+
+# (bool) Python for Android support RTL
+p4a.support_rtl = %(android.support_rtl)s
+
+# (str) Python for Android manifest placeholders
+p4a.manifest_placeholders = %(android.manifest.placeholders)s
+
+# (str) Python for Android activity launch mode
+p4a.activity_launch_mode = %(android.activity_launch_mode)s
+
+# (list) Python for Android add activities
+p4a.add_activities = %(android.add_activities)s
+
+# (list) Python for Android add services
+p4a.add_services = %(android.add_services)s
+
+# (list) Python for Android add receivers
+p4a.add_receivers = %(android.add_receivers)s
+
+# (list) Python for Android add providers
+p4a.add_providers = %(android.add_providers)s
+
+# (list) Python for Android add features
+p4a.add_features = %(android.add_features)s
+
+# (list) Python for Android add uses library
+p4a.add_uses_library = %(android.add_uses_library)s
+
+# (list) Python for Android add meta data
+p4a.add_meta_data = %(android.add_meta_data)s
+
+# (list) Python for Android add intent filters
+p4a.add_intent_filters = %(android.add_intent_filters)s
+
+# (str) Python for Android backup scheme
+p4a.backup_scheme = %(android.backup_scheme)s
+
+# (bool) Python for Android allow backup
+p4a.allow_backup = %(android.allow_backup)s
+
+# (str) Python for Android full backup rules
+p4a.full_backup_rules = %(android.full_backup_rules)s
+
+# (str) Python for Android data extraction rules
+p4a.data_extraction_rules = %(android.data_extraction_rules)s
+
+# (bool) Python for Android enable network security config
+p4a.enable_network_security_config = %(android.enable_network_security_config)s
+
+# (str) Python for Android network security config
+p4a.network_security_config = %(android.network_security_config)s
+
+# (bool) Python for Android use legacy storage
+p4a.use_legacy_storage = %(android.use_legacy_storage)s
+
+# (bool) Python for Android request external storage
+p4a.request_external_storage = %(android.request_external_storage)s
+
+# (bool) Python for Android request legacy storage
+p4a.request_legacy_storage = %(android.request_legacy_storage)s
+
+# (str) Python for Android splash screen
+p4a.splash_screen = %(android.splash_screen)s
+
+# (str) Python for Android splash screen background color
+p4a.splash_screen_bgcolor = %(android.splash_screen_bgcolor)s
+
+# (list) Python for Android splash images
+p4a.splash_images = %(android.splash_images)s
+
+# (str) Python for Android theme
+p4a.theme = %(android.theme)s
+
+# (str) Python for Android icon round
+p4a.icon_round = %(android.icon_round)s
+
+# (str) Python for Android icon adaptive foreground
+p4a.icon_adaptive_foreground = %(android.icon_adaptive_foreground)s
+
+# (str) Python for Android icon adaptive background
+p4a.icon_adaptive_background = %(android.icon_adaptive_background)s
+
+# (str) Python for Android notification icon
+p4a.notification_icon = %(android.notification_icon)s
+
+# (bool) Python for Android enable proguard
+p4a.enable_proguard = %(android.enable_proguard)s
+
+# (str) Python for Android proguard rules file
+p4a.proguard_rules_file = %(android.proguard_rules_file)s
+
+# (bool) Python for Android enable multidex
+p4a.enable_multidex = %(android.enable_multidex)s
+
+# (str) Python for Android bundle ID
+p4a.bundle_id = %(android.bundle_id)s
+
+# (bool) Python for Android enable app bundle
+p4a.enable_app_bundle = %(android.enable_app_bundle)s
+
+# (str) Python for Android signing key
+p4a.signing_key = %(android.signing.key)s
+
+# (str) Python for Android signing key alias
+p4a.signing_key_alias = %(android.signing.key_alias)s
+
+# (str) Python for Android signing key password
+p4a.signing_key_password = %(android.signing.key_password)s
+
+# (str) Python for Android signing store password
+p4a.signing_store_password = %(android.signing.store_password)s
+
+# (bool) Python for Android signing debug
+p4a.signing_debug = %(android.signing.debug)s
+
+# (str) Python for Android keystore path
+p4a.keystore_path = %(android.keystore_path)s
+
+# (str) Python for Android keystore alias
+p4a.keystore_alias = %(android.keystore_alias)s
+
+# (str) Python for Android keystore password
+p4a.keystore_password = %(android.keystore_password)s
+
+# (str) Python for Android key password
+p4a.key_password = %(android.key_password)s
+
+# (str) Python for Android version code
+p4a.version_code = %(android.version_code)s
+
+# (str) Python for Android version name
+p4a.version_name = %(android.version_name)s
+
+# (bool) Python for Android overwrite APK
+p4a.overwrite_apk = %(android.overwrite_apk)s
+
+# (bool) Python for Android keep Gradle project
+p4a.keep_gradle_project = %(android.keep_gradle_project)s
+
+# (bool) Python for Android generate Gradle project
+p4a.generate_gradle_project = %(android.generate_gradle_project)s
+
+# (str) Python for Android Gradle project directory
+p4a.gradle_project_dir = %(android.gradle_project_dir)s
+
+# (bool) Python for Android use system Gradle
+p4a.use_system_gradle = %(android.use_system_gradle)s
+
+# (bool) Python for Android use system NDK
+p4a.use_system_ndk = %(android.use_system_ndk)s
+
+# (bool) Python for Android use system SDK
+p4a.use_system_sdk = %(android.use_system_sdk)s
+
+# (bool) Python for Android use system Java
+p4a.use_system_java = %(android.use_system_java)s
+
+# (str) Python for Android Java home
+p4a.java_home = %(java.home)s
